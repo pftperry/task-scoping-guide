@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Task Scoping Guide — From Vague Requests to Validator-Ready Network Tasks</title>
+<style>
+:root{--bg:#0d1117;--surface:#161b22;--border:#30363d;--text:#c9d1d9;--text-muted:#8b949e;--heading:#f0f6fc;--accent:#58a6ff;--green:#238636;--green-bg:#1a3a2a;--red-bg:#3a1a1a;--yellow-bg:#3a3a1a;--blue-bg:#1a2a3a;--code-bg:#21262d}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;font-size:15px}
+.wrap{max-width:880px;margin:0 auto;padding:2rem 1.5rem 4rem}
+h1{font-size:2rem;color:var(--heading);margin-bottom:.3rem}
+h1+p{color:var(--text-muted);font-size:1.05rem;margin-bottom:2rem}
+h2{font-size:1.4rem;color:var(--heading);margin:2.5rem 0 .8rem;padding-bottom:.4rem;border-bottom:1px solid var(--border)}
+h3{font-size:1.1rem;color:var(--accent);margin:1.5rem 0 .5rem}
+h4{font-size:.95rem;color:var(--heading);margin:1rem 0 .4rem}
+p,li{margin-bottom:.4rem}
+ul,ol{padding-left:1.5rem;margin-bottom:1rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+code{background:var(--code-bg);padding:.15rem .4rem;border-radius:3px;font-size:.9em;color:var(--accent)}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:1.2rem 1.5rem;margin:1rem 0}
+.template-field{display:flex;gap:.8rem;margin:.4rem 0;align-items:baseline}
+.template-field .label{min-width:180px;font-weight:600;color:var(--heading);font-size:.9rem}
+.template-field .desc{color:var(--text-muted);font-size:.9rem}
+table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.9rem}
+th{background:var(--surface);color:var(--heading);text-align:left;padding:.6rem .8rem;border:1px solid var(--border);font-weight:600}
+td{padding:.6rem .8rem;border:1px solid var(--border);vertical-align:top}
+.before{background:var(--red-bg);border-left:3px solid #f85149;padding:.8rem 1rem;border-radius:0 6px 6px 0;margin:.5rem 0;font-size:.92rem}
+.after{background:var(--green-bg);border-left:3px solid #3fb950;padding:.8rem 1rem;border-radius:0 6px 6px 0;margin:.5rem 0;font-size:.92rem}
+.why{background:var(--blue-bg);border-left:3px solid var(--accent);padding:.6rem 1rem;border-radius:0 6px 6px 0;margin:.5rem 0;font-size:.88rem;color:var(--text-muted)}
+.tag{display:inline-block;background:var(--code-bg);border:1px solid var(--border);border-radius:4px;padding:.15rem .5rem;font-size:.78rem;color:var(--accent);margin-right:.3rem}
+.check-grid{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin:1rem 0}
+.check-item{background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:.6rem .8rem;font-size:.88rem;display:flex;gap:.5rem;align-items:baseline}
+.check-item::before{content:"\2610";font-size:1.1rem;color:var(--accent);flex-shrink:0}
+@media(max-width:700px){.check-grid{grid-template-columns:1fr}.template-field{flex-direction:column;gap:.1rem}}
+.toc{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:1rem 1.5rem;margin:1.5rem 0}
+.toc h3{margin-top:0;color:var(--heading)}
+.toc ol{margin-bottom:0}
+.toc li{padding:.2rem 0;font-size:.92rem}
+.example-num{display:inline-block;background:var(--green);color:#fff;border-radius:50%;width:1.5rem;height:1.5rem;text-align:center;line-height:1.5rem;font-size:.8rem;font-weight:600;margin-right:.4rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>Task Scoping Guide</h1>
+<p>From vague analytical work requests to tightly scoped, validator-friendly network tasks.</p>
+
+<div class="toc">
+<h3>Contents</h3>
+<ol>
+<li><a href="#template">Reusable Task-Spec Template</a></li>
+<li><a href="#scope-checklist">Scope-Quality Checklist</a></li>
+<li><a href="#acceptance">Acceptance-Criteria Builder</a></li>
+<li><a href="#examples">Before-and-After Rewrite Examples</a></li>
+<li><a href="#validator">Validator Pre-Screen Checklist</a></li>
+<li><a href="#convert">How to Convert Private Professional Workflows into Public, Reusable Network Tasks</a></li>
+</ol>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<h2 id="template">1. Reusable Task-Spec Template</h2>
+<p>Every network task should be specified using these fields before execution begins. Copy this template and fill in each field.</p>
+
+<div class="card">
+<div class="template-field"><span class="label">Objective</span><span class="desc">One sentence stating what the finished artifact must accomplish. Start with a verb. Example: "Build a reusable comparison matrix that surfaces deviations between a purchase agreement and generic precedent."</span></div>
+<div class="template-field"><span class="label">Workflow Boundary</span><span class="desc">Where the task starts and ends. Define the input (what the contributor receives) and the output (what they deliver). Example: "Starts from a generic set of PA provisions; ends with a scored comparison matrix and summary doc in a ZIP."</span></div>
+<div class="template-field"><span class="label">Artifact Type</span><span class="desc">One of: Memo, Spreadsheet/Model, Template/Checklist, Matrix/Scorecard, Slide Deck, or Browser-Viewable Guide.</span></div>
+<div class="template-field"><span class="label">Required Sections or Tabs</span><span class="desc">Enumerate every section (for docs) or tab (for spreadsheets) the artifact must contain. Be specific: "Tab 3: Comparison Example with columns for Provision, Precedent Summary, Deal Term, Deviation Flag, Priority Score, Weighted Score, Notes."</span></div>
+<div class="template-field"><span class="label">Acceptance Criteria</span><span class="desc">Measurable conditions that must be true for the deliverable to pass. Use the Acceptance-Criteria Builder in Section 3. Example: "All formulas calculate without errors; every provision has a deviation flag assigned; summary statistics reconcile to data."</span></div>
+<div class="template-field"><span class="label">Proof Format</span><span class="desc">How the contributor demonstrates the work is complete. Examples: "Public URL that loads without login," "ZIP containing .xlsx and .docx," "Screenshot of formula bar showing live formula."</span></div>
+<div class="template-field"><span class="label">Anonymization Note</span><span class="desc">State whether the artifact must be anonymized and which substitution rules apply. Example: "All company names replaced with project codenames; financial figures scaled by a uniform factor; dates shifted."</span></div>
+<div class="template-field"><span class="label">Validator Instructions</span><span class="desc">Tell the validator exactly how to inspect the deliverable. Example: "Trace 3 random findings end-to-end through all tabs; verify composite score formula matches spec; search all tabs for real names."</span></div>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<h2 id="scope-checklist">2. Scope-Quality Checklist</h2>
+<p>Run this checklist against your task spec before publishing it. Every item should pass.</p>
+
+<div class="check-grid">
+<div class="check-item">Objective is one sentence starting with a verb</div>
+<div class="check-item">Workflow boundary defines both input and output</div>
+<div class="check-item">Artifact type is explicitly named</div>
+<div class="check-item">Every required section/tab is enumerated by name</div>
+<div class="check-item">Acceptance criteria are measurable (not "good quality")</div>
+<div class="check-item">Proof format specifies the exact deliverable form</div>
+<div class="check-item">Anonymization requirements are stated or marked N/A</div>
+<div class="check-item">Validator instructions are specific and actionable</div>
+<div class="check-item">No ambiguous adjectives (avoid "comprehensive," "thorough," "detailed")</div>
+<div class="check-item">Scope is achievable by one contributor in one session</div>
+<div class="check-item">No implicit dependencies on private/proprietary data</div>
+<div class="check-item">Examples or worked-example requirements are specified if applicable</div>
+<div class="check-item">Output format (.xlsx, .docx, .pdf, .html) is explicitly stated</div>
+<div class="check-item">Delivery mechanism (URL, ZIP, repo) is defined</div>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<h2 id="acceptance">3. Acceptance-Criteria Builder</h2>
+<p>Select the artifact type below to see the baseline acceptance criteria. Add task-specific criteria on top of these.</p>
+
+<h3>Memo <span class="tag">.docx / .pdf</span></h3>
+<div class="card">
+<ul>
+<li>All required sections are present and in the specified order</li>
+<li>Each section has substantive content (not just headers or placeholders)</li>
+<li>Arguments follow a logical structure: context &rarr; analysis &rarr; conclusion/recommendation</li>
+<li>All claims cite a source or are labeled as assumptions</li>
+<li>Anonymization note is present if required</li>
+<li>No real company names, individual names, or identifiable data (if anonymized)</li>
+<li>Formatting is consistent: one font family, uniform heading hierarchy, professional layout</li>
+<li>Deliverable is self-contained — understandable without external context</li>
+</ul>
+</div>
+
+<h3>Spreadsheet / Model <span class="tag">.xlsx</span></h3>
+<div class="card">
+<ul>
+<li>All required tabs are present and clearly labeled</li>
+<li>Zero formula errors (#REF!, #DIV/0!, #VALUE!, #N/A, #NAME?)</li>
+<li>All formulas are visible and inspectable (not hardcoded values)</li>
+<li>Input cells are visually distinct from formula cells (blue text = inputs, black = formulas)</li>
+<li>At least one complete analytical path is traceable from input to output</li>
+<li>Summary/dashboard statistics reconcile to underlying data</li>
+<li>Conditional formatting is functional and correctly applied</li>
+<li>Column widths accommodate content; headers are frozen; tabs are color-coded</li>
+<li>Worked example is populated with anonymized but realistic data</li>
+</ul>
+</div>
+
+<h3>Template / Checklist <span class="tag">.docx / .xlsx</span></h3>
+<div class="card">
+<ul>
+<li>Template is immediately reusable — a contributor can duplicate and fill without modification</li>
+<li>All placeholder fields are clearly marked (e.g., "[Company Name]", "[Date]")</li>
+<li>Instructions for each field are included either inline or in a companion section</li>
+<li>Checklist items are specific and actionable (not vague or aspirational)</li>
+<li>Logical grouping of items by category or workflow phase</li>
+<li>No embedded assumptions that require domain-specific knowledge to interpret</li>
+</ul>
+</div>
+
+<h3>Matrix / Scorecard <span class="tag">.xlsx</span></h3>
+<div class="card">
+<ul>
+<li>Scoring dimensions are defined with clear scales (e.g., 1-5 with descriptions for each level)</li>
+<li>Composite score formula is documented and uses cell references (not hardcoded)</li>
+<li>Deviation flags, tier assignments, or conditional labels are formula-driven</li>
+<li>Conditional formatting visually encodes scores (color scales, icon sets)</li>
+<li>A scoring guide or legend tab is included with definitions</li>
+<li>One worked example demonstrates the full scoring flow end-to-end</li>
+<li>Summary statistics (counts, averages, distributions) are formula-driven</li>
+</ul>
+</div>
+
+<h3>Slide Deck <span class="tag">.pptx / .pdf</span></h3>
+<div class="card">
+<ul>
+<li>All required slides are present and in the specified order</li>
+<li>Each slide has a clear takeaway — not just a data dump</li>
+<li>Visual hierarchy is consistent: title, subtitle, body, source</li>
+<li>Charts and tables have labeled axes, legends, and source citations</li>
+<li>No more than 3-4 key points per slide</li>
+<li>Anonymization applied to all slides including charts, footnotes, and speaker notes</li>
+<li>Exportable as PDF without layout breakage</li>
+</ul>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<h2 id="examples">4. Before-and-After Rewrite Examples</h2>
+<p>Each example shows a weak task request, an improved version, and a short explanation of why the rewrite is better.</p>
+
+<!-- Example 1 -->
+<h3><span class="example-num">1</span> Acquisition Screening Model</h3>
+<div class="before"><strong>Before:</strong> "Build an acquisition screening model."</div>
+<div class="after"><strong>After:</strong> "Build a reusable .xlsx acquisition screening model with tabs for (1) Target Universe with columns for company name, sector, revenue, EBITDA, margin, growth rate, and geography; (2) Screening Criteria with adjustable thresholds for revenue range, margin floor, growth minimum, and sector filters; (3) Scored Output that auto-ranks targets using a weighted composite of size, growth, profitability, and strategic fit (visible formulas). Populate with 15 anonymized targets across 3 sectors. Deliver as a direct-download ZIP on a public URL."</div>
+<div class="why"><strong>Why better:</strong> Names every tab and column. Specifies scoring logic must be formula-driven. Defines the worked example (15 targets, 3 sectors). States the delivery format. A contributor knows exactly what to build; a validator knows exactly what to check.</div>
+
+<!-- Example 2 -->
+<h3><span class="example-num">2</span> Quality of Earnings Memo</h3>
+<div class="before"><strong>Before:</strong> "Write a QofE analysis."</div>
+<div class="after"><strong>After:</strong> "Write a .docx QofE review memo with sections for (1) Executive Summary, (2) Revenue Quality (recurring vs. non-recurring, customer concentration, backlog), (3) EBITDA Adjustments (add-backs categorized as accepted, partially accepted, rejected with dollar impact), (4) Working Capital Normalization, (5) Key Risks and Open Items. Include one anonymized worked example based on a hypothetical $50-80M revenue services company. All figures must be internally consistent. Deliver as part of a ZIP with a one-page validator checklist."</div>
+<div class="why"><strong>Why better:</strong> Enumerates every section. Specifies the add-back categorization framework. Defines the example profile (services, $50-80M). Requires internal consistency — a validator can cross-check figures.</div>
+
+<!-- Example 3 -->
+<h3><span class="example-num">3</span> Purchase Agreement Comparison Matrix</h3>
+<div class="before"><strong>Before:</strong> "Compare a purchase agreement to our precedent."</div>
+<div class="after"><strong>After:</strong> "Build a reusable .xlsx matrix comparing purchase agreement provisions against a generic precedent. Required tabs: Scoring Guide (deviation flag definitions, priority scale 1-5, category descriptions), Precedent Template (18+ provisions across 7 categories), Comparison Example (side-by-side with deviation flags, priority scores, weighted scores using visible SWITCH formula, and notes). Conditional formatting on flags (C=green, MI=yellow, MA=orange, X=red). Summary statistics formula-driven. One anonymized example. ZIP with summary .docx."</div>
+<div class="why"><strong>Why better:</strong> Specifies the exact formula type (SWITCH). Defines the color scheme. Enumerates provision count and category count. A contributor cannot deliver a vague or incomplete matrix.</div>
+
+<!-- Example 4 -->
+<h3><span class="example-num">4</span> Diligence-to-IC Recommendation</h3>
+<div class="before"><strong>Before:</strong> "Create a diligence tracker that leads to an investment recommendation."</div>
+<div class="after"><strong>After:</strong> "Build a 6-tab .xlsx workbook that translates late-stage diligence findings into a go/no-go/pursue-with-conditions IC recommendation. Tabs: (1) Issue Log with ID, stream, description, severity, evidence, status; (2) Risk Scoring Matrix using Severity × Likelihood × Detectability (RPN 1-125) with auto-tiering at 60/36/18; (3) Kill Criteria Tracker with thresholds and dispositions; (4) Open Items with days-until-due formula; (5) Mitigation Ownership; (6) Recommendation Summary with formula-driven output from kill criteria status. Populate with 12 anonymized issues. ZIP + guide."</div>
+<div class="why"><strong>Why better:</strong> Names the exact scoring formula (RPN). Specifies tier thresholds. Defines the recommendation logic trigger. The contributor builds to spec; the validator checks the formula, not the vibes.</div>
+
+<!-- Example 5 -->
+<h3><span class="example-num">5</span> 100-Day Value-Creation Plan</h3>
+<div class="before"><strong>Before:</strong> "Make a 100-day plan from diligence findings."</div>
+<div class="after"><strong>After:</strong> "Build an 8-tab .xlsx toolkit that converts diligence findings into a 100-day value-creation roadmap. Tabs: Validator Instructions, Findings Intake (12+ findings across 6 streams), Issue Categorization (mapped to value levers), Initiative Scoring (composite = Impact×0.45 + Feasibility×0.30 + Urgency×0.25, scaled 0-100, with 4 priority tiers), Owner Assignment, KPI Selection (baselines + Day-100 targets), Dependency Tracking (critical path flags), 100-Day Roadmap (weekly Gantt across Stabilize/Accelerate/Transform phases). One anonymized example. ZIP + guide .docx."</div>
+<div class="why"><strong>Why better:</strong> Specifies the exact composite formula and weights. Defines phase names and Gantt structure. Enumerates minimum finding count. Every tab is named — no ambiguity about scope.</div>
+
+<!-- Example 6 -->
+<h3><span class="example-num">6</span> Add-On Evaluation Scorecard</h3>
+<div class="before"><strong>Before:</strong> "Evaluate some add-on acquisition targets."</div>
+<div class="after"><strong>After:</strong> "Build a reusable .xlsx add-on evaluation scorecard with tabs for (1) Strategic Fit Scoring (5 dimensions: customer overlap, geographic expansion, capability addition, revenue synergy, margin accretion — each scored 1-5 with definitions), (2) Financial Screen (revenue, EBITDA, margin, implied valuation range), (3) Integration Risk (IT, culture, customer, regulatory — scored and weighted), (4) Composite Ranking (formula-driven aggregate across all three tabs). Populate with 8 anonymized targets. Conditional formatting on composite scores."</div>
+<div class="why"><strong>Why better:</strong> Names every scoring dimension. Specifies that the composite must aggregate across tabs with formulas. Defines the worked example size (8 targets). A validator can check cross-tab references.</div>
+
+<!-- Example 7 -->
+<h3><span class="example-num">7</span> Confidential Information Memorandum Checklist</h3>
+<div class="before"><strong>Before:</strong> "Create a CIM review checklist."</div>
+<div class="after"><strong>After:</strong> "Create a one-page .docx CIM review checklist organized by section: (1) Executive Summary (thesis clarity, key metrics present, competitive positioning), (2) Financial Overview (3+ years historicals, EBITDA bridge, revenue segmentation, customer concentration), (3) Market & Competition (TAM/SAM, competitive landscape, share data), (4) Operations (facilities, workforce, technology, supply chain), (5) Growth Levers (organic + inorganic), (6) Risk Factors. Each item must be a specific yes/no check, not a vague prompt. Include a scoring row: items checked / total items = completeness %."</div>
+<div class="why"><strong>Why better:</strong> Organizes by CIM section. Each check is binary (yes/no), not subjective. The completeness formula makes it measurable. A validator can confirm every check is actionable.</div>
+
+<!-- Example 8 -->
+<h3><span class="example-num">8</span> Management Presentation Slide Deck</h3>
+<div class="before"><strong>Before:</strong> "Put together a management presentation."</div>
+<div class="after"><strong>After:</strong> "Build a 12-slide .pptx management presentation template for a lower-middle-market PE portfolio company quarterly review. Required slides: (1) Title, (2) Executive Summary (3 key takeaways), (3) Financial Performance vs. Budget (table + variance), (4) Revenue Bridge (waterfall chart placeholder), (5) EBITDA Bridge, (6) Cash Flow Summary, (7) Key Operational KPIs (table with RAG status), (8) Strategic Initiatives Status, (9) Talent / Org Update, (10) Risk Register (top 5), (11) Next Quarter Priorities, (12) Appendix. All slides must have consistent formatting, source placeholders, and a notes field for the presenter. Anonymize with 'Portfolio Company A.'"</div>
+<div class="why"><strong>Why better:</strong> Numbers every slide. Specifies chart types. Requires consistency checks (formatting, sources, notes). The contributor cannot deliver 6 slides and call it done.</div>
+
+<!-- Example 9 -->
+<h3><span class="example-num">9</span> Agreement Review Summary</h3>
+<div class="before"><strong>Before:</strong> "Review the key terms of this agreement."</div>
+<div class="after"><strong>After:</strong> "Build a reusable .xlsx agreement review summary with tabs for (1) Term Sheet (columns: provision, standard market term, deal-specific term, deviation flag, negotiation note), (2) Risk Allocation Matrix (indemnification, reps scope, survival, baskets, caps — each with buyer-favorable / neutral / seller-favorable tag and formula-driven risk score), (3) Negotiation Punch List (auto-sorted by risk score descending, with owner and status columns). Populate with 20 anonymized provisions from a generic asset purchase agreement. Include a Scoring Guide tab."</div>
+<div class="why"><strong>Why better:</strong> Defines the deviation taxonomy (buyer/neutral/seller). Specifies auto-sort logic. Names the agreement type (APA). The validator can verify the punch list sorts correctly and the risk scores drive the order.</div>
+
+<!-- Example 10 -->
+<h3><span class="example-num">10</span> Public Artifact Conversion Kit</h3>
+<div class="before"><strong>Before:</strong> "Help people anonymize their work for public sharing."</div>
+<div class="after"><strong>After:</strong> "Create a .docx playbook and a one-page .docx checklist for converting confidential work into public artifacts. Playbook must cover: redaction taxonomy (5 categories: identity, financial, legal, temporal, metadata), substitution rules (names → codenames, financials → uniform scaling or range generalization, dates → shifted), evidence-retention standards, packaging guidance, and validator instructions. Include 3 worked examples: Excel model, memo, and comparison matrix. Checklist must have 4 sections: Redaction Quality, Evidence Retention, Metadata & Packaging, Validator Readiness. ZIP both files. Public direct-download URL."</div>
+<div class="why"><strong>Why better:</strong> Names every taxonomy category. Specifies the substitution methods. Enumerates the 3 example types and 4 checklist sections. The contributor delivers exactly the specified scope; the validator has a clear inspection path.</div>
+
+<!-- Example 11 -->
+<h3><span class="example-num">11</span> Diligence Findings Intake Template</h3>
+<div class="before"><strong>Before:</strong> "Create a way to track diligence findings."</div>
+<div class="after"><strong>After:</strong> "Build a reusable .xlsx diligence findings intake template with columns for Finding ID (auto-incrementing format F-###), Diligence Stream (dropdown: Financial, Commercial, Legal, Operational, HR, IT, Environmental, Tax, Insurance), Finding Description, Severity (dropdown: Critical/High/Medium/Low with conditional color formatting), Evidence Source, Date Identified, Status (Open/In Progress/Closed), and Notes. Include data validation on dropdowns. Freeze row 1. No worked example needed — template only. Deliver as direct-download ZIP."</div>
+<div class="why"><strong>Why better:</strong> Specifies every column, the ID format, dropdown values, and conditional formatting rules. The contributor cannot misinterpret the schema. The validator checks data validation and formatting, not subjective quality.</div>
+
+<!-- Example 12 -->
+<h3><span class="example-num">12</span> Sector Landscape Memo</h3>
+<div class="before"><strong>Before:</strong> "Write up an industry overview for a sector we're looking at."</div>
+<div class="after"><strong>After:</strong> "Write a 4-6 page .docx sector landscape memo for a hypothetical lower-middle-market PE firm evaluating the U.S. environmental services sector. Required sections: (1) Market Size & Growth (TAM, historical CAGR, forward projections), (2) Competitive Landscape (fragmentation level, top players, typical margins), (3) Key Sub-Segments (waste management, remediation, consulting, testing — with relative attractiveness), (4) M&A Activity (recent deal volume, typical multiples, buyer types), (5) Investment Thesis Drivers (regulatory tailwinds, fragmentation consolidation opportunity, recurring revenue characteristics), (6) Key Risks. All data points must cite publicly available sources or be clearly labeled as illustrative estimates. Anonymize any proprietary analysis."</div>
+<div class="why"><strong>Why better:</strong> Names the sector. Specifies page count. Enumerates sub-segments. Requires source citations or explicit labeling of estimates. The validator can check every section exists and every data point is sourced or flagged.</div>
+
+<!-- ══════════════════════════════════════════ -->
+<h2 id="validator">5. Validator Pre-Screen Checklist</h2>
+<p>Validators should run this checklist before beginning a detailed review. If any item fails, return the task to the contributor before investing time in a full inspection.</p>
+
+<h3>A. Structural Completeness</h3>
+<div class="check-grid">
+<div class="check-item">All files listed in the task spec are present in the deliverable</div>
+<div class="check-item">File formats match the spec (.xlsx, .docx, .pdf, .html, .pptx)</div>
+<div class="check-item">All required sections/tabs are present and labeled correctly</div>
+<div class="check-item">Worked example is populated (not blank template where example was required)</div>
+</div>
+
+<h3>B. Acceptance Criteria</h3>
+<div class="check-grid">
+<div class="check-item">Each acceptance criterion from the task spec can be independently verified</div>
+<div class="check-item">Formulas are visible and inspectable (not flattened to values)</div>
+<div class="check-item">Zero formula errors across all tabs/sheets</div>
+<div class="check-item">Summary statistics reconcile to underlying data</div>
+</div>
+
+<h3>C. Anonymization</h3>
+<div class="check-grid">
+<div class="check-item">No real company names, individual names, or identifiable addresses</div>
+<div class="check-item">Financial figures are scaled, generalized, or clearly fictional</div>
+<div class="check-item">Dates are shifted or generic</div>
+<div class="check-item">File metadata is scrubbed (author, company, comments, track changes)</div>
+</div>
+
+<h3>D. Usability</h3>
+<div class="check-grid">
+<div class="check-item">Artifact is self-contained — understandable without the task spec</div>
+<div class="check-item">A new contributor could duplicate and reuse the deliverable for a different deal</div>
+<div class="check-item">Proof format is met (URL loads, ZIP downloads, file opens without errors)</div>
+<div class="check-item">No extraneous files, drafts, or private data in the deliverable</div>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<h2 id="convert">6. How to Convert Private Professional Workflows into Public, Reusable Network Tasks</h2>
+
+<p>Most valuable analytical work originates in confidential professional contexts — diligence engagements, portfolio company operations, deal negotiations. Converting these workflows into public, reusable network tasks requires a deliberate process that preserves analytical value while eliminating confidentiality risk.</p>
+
+<h3>Step 1: Identify the Reusable Workflow Pattern</h3>
+<p>Every confidential deliverable embeds a generic workflow. A QofE analysis for Company X follows the same structure as a QofE analysis for any company: revenue quality, EBITDA adjustments, working capital normalization, risk identification. The <em>pattern</em> is reusable; the <em>data</em> is not.</p>
+<p>Ask: "If I stripped out every proper noun and every real number, would the analytical framework still make sense?" If yes, the workflow is convertible.</p>
+
+<h3>Step 2: Define the Task at the Framework Level</h3>
+<p>Write the task spec against the generic workflow, not the specific engagement. Instead of "analyze TargetCo's customer concentration," write "build a reusable customer concentration analysis template with scoring logic, threshold flags, and one anonymized worked example."</p>
+<p>This forces the task to be:</p>
+<ul>
+<li><strong>Sector-agnostic</strong> — usable across industries</li>
+<li><strong>Data-independent</strong> — works with any company's inputs</li>
+<li><strong>Self-documenting</strong> — includes definitions, scoring guides, and validator instructions</li>
+</ul>
+
+<h3>Step 3: Apply Substitution Rules</h3>
+<p>For any worked example, apply these substitution categories consistently:</p>
+<table>
+<tr><th>Data Type</th><th>Substitution Method</th><th>Example</th></tr>
+<tr><td>Company names</td><td>Project codename</td><td>"Acme Corp" &rarr; "Project Sigma"</td></tr>
+<tr><td>Individual names</td><td>Role descriptor</td><td>"John Smith, CFO" &rarr; "Target CFO"</td></tr>
+<tr><td>Advisors / banks</td><td>Generic label</td><td>"Goldman Sachs" &rarr; "Sell-Side Advisor"</td></tr>
+<tr><td>Financial figures</td><td>Uniform scaling (0.6x-1.4x)</td><td>"$87.4M revenue" &rarr; "$70M revenue" (at 0.8x)</td></tr>
+<tr><td>Dates</td><td>Shift by random offset</td><td>"March 2025" &rarr; "September 2025" (+6 months)</td></tr>
+<tr><td>Jurisdictions</td><td>Generalize</td><td>"Eastern District of Texas" &rarr; "Agreed jurisdiction"</td></tr>
+<tr><td>Products / brands</td><td>Category descriptor</td><td>"iPhone" &rarr; "Flagship consumer device"</td></tr>
+</table>
+
+<p><strong>Rule of thumb:</strong> If someone familiar with the industry could identify the real deal from the disguised details, apply more aggressive substitution.</p>
+
+<h3>Step 4: Preserve Analytical Integrity</h3>
+<p>Anonymization must not break the work. Follow these rules:</p>
+<ul>
+<li>Formulas must still calculate correctly with substituted data</li>
+<li>Ratios, margins, and growth rates should remain realistic (even if absolute values change)</li>
+<li>At least one complete analytical path from input to output must be traceable</li>
+<li>Scoring logic, conditional formatting, and cross-tab references must function end-to-end</li>
+<li>Include an anonymization note in the artifact itself: <em>"All names, figures, and dates have been altered from the original analysis for confidentiality."</em></li>
+</ul>
+
+<h3>Step 5: Scrub Metadata</h3>
+<p>Before packaging, remove all metadata that could identify the source:</p>
+<ul>
+<li>File properties: author, company, manager fields</li>
+<li>Track changes: accept or reject all; delete all comments</li>
+<li>Hidden sheets, named ranges referencing external files, data connections</li>
+<li>Cell comments with real names or internal tracking numbers</li>
+<li>Headers and footers with firm names or confidential markings</li>
+<li>Export PDFs fresh (don't "Save As") to avoid metadata carryover</li>
+</ul>
+
+<h3>Step 6: Write the Task Spec</h3>
+<p>Use the template in Section 1. Ground every field in the generic workflow you identified in Step 1. The task spec should be detailed enough that a contributor with no knowledge of the original engagement can build the deliverable from scratch — because that's exactly what they should be doing.</p>
+
+<h3>Step 7: Confidentiality Risk Assessment</h3>
+<p>Before publishing the task, run this final check:</p>
+<div class="check-grid">
+<div class="check-item">Task description contains no real company, person, or deal references</div>
+<div class="check-item">Required sections do not implicitly reveal deal structure (e.g., "Tab for Seller's IP carve-out" implies a specific deal type)</div>
+<div class="check-item">Worked-example requirements use generic parameters, not details from a real engagement</div>
+<div class="check-item">Acceptance criteria do not reference internal processes, proprietary tools, or firm-specific standards</div>
+<div class="check-item">A competitor reading the task spec could not identify which deal or client it originated from</div>
+<div class="check-item">The task could plausibly have been written by someone who has never seen the original engagement</div>
+</div>
+
+<p><strong>If any of these checks fail, revise the task spec before publishing.</strong> The goal is a task that looks like it was designed from first principles for the network — not reverse-engineered from a confidential deliverable.</p>
+
+<div class="card" style="border-color:var(--green);margin-top:2rem">
+<h4 style="color:var(--green);margin-top:0">Summary</h4>
+<p>The best network tasks are <strong>specific enough</strong> that a contributor knows exactly what to build, <strong>generic enough</strong> that the deliverable is reusable across deals, and <strong>structured enough</strong> that a validator can inspect completeness without domain expertise. Use the template, run the checklists, and ground your specs in measurable acceptance criteria — not adjectives.</p>
+</div>
+
+<footer style="text-align:center;margin-top:3rem;color:var(--text-muted);font-size:.8rem">
+Built by <a href="https://github.com/pftperry">pftperry</a>. Open source — fork and adapt for your network.
+</footer>
+
+</div>
+</body>
+</html>
